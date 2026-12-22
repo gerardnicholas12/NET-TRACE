@@ -1,0 +1,225 @@
+{
+  "id": "origin",
+  "name": "Unexpected BGP origin change",
+  "description": "Unapproved origin and invalid RPKI with localized probe failure.",
+  "expected": "Suspected routing anomaly",
+  "expected_services": [
+    "demo-edge"
+  ],
+  "uncertainty": false,
+  "provenance": "deterministic synthetic laboratory fixture",
+  "events": [
+    {
+      "kind": "vrp",
+      "timestamp": "2026-01-15T10:00:00+00:00",
+      "source": "synthetic fixture",
+      "data": {
+        "prefix": "192.0.2.0/28",
+        "asn": 64496,
+        "max_length": 28
+      }
+    },
+    {
+      "kind": "bgp",
+      "timestamp": "2026-01-15T10:00:01+00:00",
+      "source": "synthetic fixture",
+      "data": {
+        "collector": "rrc1",
+        "peer": "198.51.100.1",
+        "peer_asn": 64501,
+        "event_type": "announcement",
+        "prefix": "192.0.2.0/28",
+        "path": [
+          64501,
+          64499,
+          64496
+        ],
+        "origin": 64496,
+        "communities": [],
+        "next_hop": "198.51.100.1"
+      }
+    },
+    {
+      "kind": "bgp",
+      "timestamp": "2026-01-15T10:00:02+00:00",
+      "source": "synthetic fixture",
+      "data": {
+        "collector": "rrc2",
+        "peer": "198.51.100.2",
+        "peer_asn": 64502,
+        "event_type": "announcement",
+        "prefix": "192.0.2.0/28",
+        "path": [
+          64502,
+          64499,
+          64496
+        ],
+        "origin": 64496,
+        "communities": [],
+        "next_hop": "198.51.100.2"
+      }
+    },
+    {
+      "kind": "bgp",
+      "timestamp": "2026-01-15T10:00:03+00:00",
+      "source": "synthetic fixture",
+      "data": {
+        "collector": "rrc3",
+        "peer": "198.51.100.3",
+        "peer_asn": 64503,
+        "event_type": "announcement",
+        "prefix": "192.0.2.0/28",
+        "path": [
+          64503,
+          64499,
+          64496
+        ],
+        "origin": 64496,
+        "communities": [],
+        "next_hop": "198.51.100.3"
+      }
+    },
+    {
+      "kind": "network",
+      "timestamp": "2026-01-15T10:00:05+00:00",
+      "source": "synthetic fixture",
+      "data": {
+        "vantage": "Singapore",
+        "addresses": [
+          "192.0.2.3"
+        ],
+        "dns_status": "OK",
+        "dns_ms": 18,
+        "http_status": 200,
+        "available": true,
+        "latency_ms": 85,
+        "tls_status": "VALID",
+        "tls_expires": "Jul 15 2026 GMT"
+      }
+    },
+    {
+      "kind": "cloud",
+      "timestamp": "2026-01-15T10:00:06+00:00",
+      "source": "synthetic fixture",
+      "data": {
+        "instance_status": "ok",
+        "system_status": "ok",
+        "state": "running",
+        "region": "ap-southeast-1",
+        "cpu_pct": 32
+      }
+    },
+    {
+      "kind": "network",
+      "timestamp": "2026-01-15T10:00:10+00:00",
+      "source": "synthetic fixture",
+      "data": {
+        "vantage": "Frankfurt",
+        "addresses": [
+          "192.0.2.3"
+        ],
+        "dns_status": "OK",
+        "dns_ms": 18,
+        "http_status": 200,
+        "available": true,
+        "latency_ms": 85,
+        "tls_status": "VALID",
+        "tls_expires": "Jul 15 2026 GMT"
+      }
+    },
+    {
+      "kind": "bgp",
+      "timestamp": "2026-01-15T10:00:12+00:00",
+      "source": "synthetic fixture",
+      "data": {
+        "collector": "rrc1",
+        "peer": "198.51.100.1",
+        "peer_asn": 64501,
+        "event_type": "announcement",
+        "prefix": "192.0.2.0/28",
+        "path": [
+          64501,
+          64499,
+          64511
+        ],
+        "origin": 64511,
+        "communities": [],
+        "next_hop": "198.51.100.1"
+      }
+    },
+    {
+      "kind": "bgp",
+      "timestamp": "2026-01-15T10:00:13+00:00",
+      "source": "synthetic fixture",
+      "data": {
+        "collector": "rrc2",
+        "peer": "198.51.100.2",
+        "peer_asn": 64502,
+        "event_type": "announcement",
+        "prefix": "192.0.2.0/28",
+        "path": [
+          64502,
+          64499,
+          64511
+        ],
+        "origin": 64511,
+        "communities": [],
+        "next_hop": "198.51.100.2"
+      }
+    },
+    {
+      "kind": "network",
+      "timestamp": "2026-01-15T10:00:14+00:00",
+      "source": "synthetic fixture",
+      "data": {
+        "vantage": "Singapore",
+        "addresses": [
+          "192.0.2.3"
+        ],
+        "dns_status": "OK",
+        "dns_ms": 18,
+        "http_status": null,
+        "available": false,
+        "latency_ms": 85,
+        "tls_status": "VALID",
+        "tls_expires": "Jul 15 2026 GMT"
+      }
+    },
+    {
+      "kind": "network",
+      "timestamp": "2026-01-15T10:00:15+00:00",
+      "source": "synthetic fixture",
+      "data": {
+        "vantage": "Singapore",
+        "addresses": [
+          "192.0.2.3"
+        ],
+        "dns_status": "OK",
+        "dns_ms": 18,
+        "http_status": null,
+        "available": false,
+        "latency_ms": 85,
+        "tls_status": "VALID",
+        "tls_expires": "Jul 15 2026 GMT"
+      }
+    },
+    {
+      "kind": "network",
+      "timestamp": "2026-01-15T10:00:16+00:00",
+      "source": "synthetic fixture",
+      "data": {
+        "vantage": "Frankfurt",
+        "addresses": [
+          "192.0.2.3"
+        ],
+        "dns_status": "OK",
+        "dns_ms": 18,
+        "http_status": 200,
+        "available": true,
+        "latency_ms": 85,
+        "tls_status": "VALID",
+        "tls_expires": "Jul 15 2026 GMT"
+      }
+    }
+  ]
+}

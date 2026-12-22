@@ -1,0 +1,38 @@
+{
+  "id": "missing",
+  "name": "Missing monitoring data",
+  "description": "Only a single failed probe; evidence gaps prevent attribution.",
+  "expected": "Insufficient evidence",
+  "expected_services": [
+    "demo-edge"
+  ],
+  "uncertainty": true,
+  "provenance": "deterministic synthetic laboratory fixture",
+  "events": [
+    {
+      "kind": "network",
+      "timestamp": "2026-01-15T10:00:00+00:00",
+      "source": "synthetic fixture",
+      "data": {
+        "vantage": "Singapore",
+        "addresses": [],
+        "dns_status": "UNKNOWN",
+        "dns_ms": 18,
+        "http_status": null,
+        "available": false,
+        "latency_ms": 85,
+        "tls_status": "UNKNOWN",
+        "tls_expires": "Jul 15 2026 GMT"
+      }
+    },
+    {
+      "kind": "source",
+      "timestamp": "2026-01-15T10:00:01+00:00",
+      "source": "synthetic fixture",
+      "data": {
+        "name": "RIS Live",
+        "status": "gap"
+      }
+    }
+  ]
+}

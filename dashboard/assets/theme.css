@@ -1,0 +1,58 @@
+:root {
+  --nt-ink: #182a42;
+  --nt-muted: #50647b;
+  --nt-line: #d9e1ea;
+  --nt-blue: #2859c5;
+  --nt-shadow: 0 2px 6px rgb(22 48 82 / 5%);
+}
+[data-testid="stAppViewContainer"] {background:#f4f6fa;}
+[data-testid="stHeader"] {background:rgb(244 246 250 / 95%);}
+[data-testid="stSidebar"] {background:#fff;border-right:1px solid var(--nt-line);}
+[data-testid="stMainBlockContainer"] {max-width:1500px;padding-top:4rem;padding-bottom:3rem;}
+[data-testid="stMarkdownContainer"] :is(h1,h2,h3) {color:var(--nt-ink);letter-spacing:-.035em;line-height:1.18;}
+[data-testid="stMarkdownContainer"] h1 {font-size:clamp(2rem,3vw,2.8rem);font-weight:750;}
+[data-testid="stMarkdownContainer"] h3 {font-size:1.15rem;font-weight:680;}
+[data-testid="stCaptionContainer"], .nt-secondary {color:var(--nt-muted);}
+.nt-brand {display:flex;align-items:center;gap:.75rem;padding:.25rem 0 1rem;border-bottom:1px solid var(--nt-line);}
+.nt-logo {display:grid;place-items:center;background:#203e78;color:white;width:42px;height:42px;border-radius:11px;font-size:26px;}
+.nt-brandname {font-size:1.16rem;font-weight:800;letter-spacing:.08em;color:var(--nt-ink);}
+.nt-branddesc,.nt-secondary {font-size:.8rem;color:var(--nt-muted);}
+[data-testid="stSidebar"] [role="radiogroup"] {gap:2px;}
+[data-testid="stSidebar"] [role="radiogroup"] label {padding:.35rem .6rem;min-height:34px;border-radius:7px;border-left:3px solid transparent;}
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {background:#f3f6fb;}
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {background:#eaf0ff;border-left-color:var(--nt-blue);color:#204ba4;}
+[data-testid="stSidebar"] [role="radiogroup"] label:focus-within {outline:2px solid var(--nt-blue);}
+.nt-scope,.nt-badge {display:inline-flex;align-items:center;gap:.45rem;padding:.22rem .65rem;border-radius:100px;font-size:.76rem;font-weight:650;color:#485970;background:#f0f3f7;}
+.nt-scope {border:1px solid var(--nt-line);background:#fff;letter-spacing:.045em;font-size:.67rem;}
+.nt-dot {width:7px;height:7px;border-radius:50%;background:#738299;flex:none;}
+.nt-dot.live,.nt-dot.healthy {background:#188263;}
+.nt-dot.danger {background:#bd4057;}
+.nt-dot.warning {background:#a86612;}
+.nt-dot.info {background:var(--nt-blue);}
+.nt-badge.healthy {color:#136242;background:#e1f4ea;}
+.nt-badge.danger {color:#982e44;background:#fdebef;}
+.nt-badge.warning {color:#855008;background:#fff0d5;}
+.nt-badge.info {color:#204ba4;background:#eaf0ff;}
+[data-testid="stMetric"],[data-testid="stForm"],[data-testid="stVerticalBlockBorderWrapper"],[data-testid="stVerticalBlock"][class*="st-key-panel"],[data-testid="stLayoutWrapper"] > [data-testid="stVerticalBlock"][style*="border:"] {background:#fff;border-color:var(--nt-line);border-radius:12px;box-shadow:var(--nt-shadow);}
+[data-testid="stMetric"] {padding:1rem 1.2rem;border:1px solid var(--nt-line);border-top:3px solid #7899d9;}
+[data-testid="stMetricLabel"] {color:var(--nt-muted);font-size:.82rem;}
+[data-testid="stMetricValue"] {color:var(--nt-ink);font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums;}
+[data-testid="stDataFrame"],[data-testid="stPlotlyChart"] {background:white;border:1px solid var(--nt-line);border-radius:10px;overflow:hidden;}
+[data-testid="stTabs"] [role="tablist"] {gap:1.25rem;border-bottom:1px solid var(--nt-line);}
+[data-testid="stTabs"] [aria-selected="true"] {color:var(--nt-blue);}
+.nt-service,.nt-source {display:flex;align-items:center;justify-content:space-between;gap:.75rem;}
+.nt-service-name,.nt-sourcename {color:var(--nt-ink);font-weight:650;}
+.nt-source {padding:.5rem 0;border-bottom:1px solid var(--nt-line);}
+.nt-service-meta {display:flex;flex-wrap:wrap;gap:.45rem 1.2rem;padding-top:.7rem;margin-top:.6rem;border-top:1px solid var(--nt-line);color:var(--nt-muted);font-size:.82rem;}
+.nt-service-meta strong {color:var(--nt-ink);}
+@media(max-width:700px) {
+  [data-testid="stMainBlockContainer"] {padding-inline:1rem;}
+  .nt-service {flex-wrap:wrap;}
+}
+/* Follow the actual workspace width when the sidebar occupies part of the viewport. */
+[data-testid="stMainBlockContainer"] {container-type:inline-size;}
+@container (max-width:640px) {
+  [data-testid="stHorizontalBlock"] {flex-wrap:wrap;}
+  [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {flex:1 1 100%;min-width:0;width:100%;}
+  .nt-service {flex-wrap:wrap;}
+}

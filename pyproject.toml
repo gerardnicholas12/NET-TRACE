@@ -1,0 +1,18 @@
+[project]
+name = "net-trace"
+version = "1.0.0"
+description = "Network security intelligence and cloud incident attribution"
+requires-python = ">=3.13"
+
+[tool.ruff]
+target-version = "py313"
+line-length = 110
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+[tool.ruff.lint.per-file-ignores]
+"dashboard/app.py" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+

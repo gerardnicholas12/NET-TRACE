@@ -1,0 +1,36 @@
+name: nettrace-routing-lab
+services:
+  origin-a:
+    image: quay.io/frrouting/frr:10.6.2
+    cap_add: [NET_ADMIN, NET_RAW]
+    volumes:
+      - ./frr/daemons:/etc/frr/daemons:ro
+      - ./frr/origin-a.conf:/etc/frr/frr.conf:ro
+    networks:
+      isolated:
+        ipv4_address: 172.29.240.11
+  origin-b:
+    image: quay.io/frrouting/frr:10.6.2
+    cap_add: [NET_ADMIN, NET_RAW]
+    volumes:
+      - ./frr/daemons:/etc/frr/daemons:ro
+      - ./frr/origin-b.conf:/etc/frr/frr.conf:ro
+    networks:
+      isolated:
+        ipv4_address: 172.29.240.12
+  observer:
+    image: quay.io/frrouting/frr:10.6.2
+    cap_add: [NET_ADMIN, NET_RAW]
+    volumes:
+      - ./frr/daemons:/etc/frr/daemons:ro
+      - ./frr/observer.conf:/etc/frr/frr.conf:ro
+    networks:
+      isolated:
+        ipv4_address: 172.29.240.13
+networks:
+  isolated:
+    internal: true
+    ipam:
+      config:
+        - subnet: 172.29.240.0/24
+

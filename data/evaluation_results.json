@@ -1,0 +1,432 @@
+{
+  "seed": 49021,
+  "evaluation_unit": "One final classification per synthetic scenario variant; insufficient evidence treated as abstention/negative for binary metrics; latency measured from scenario start to first positive prediction.",
+  "provenance": "Synthetic variants derived from development fixtures; not independent real-world validation.",
+  "metrics": {
+    "uptime": {
+      "tp": 21,
+      "fp": 3,
+      "tn": 3,
+      "fn": 3,
+      "precision": 0.875,
+      "recall": 0.875,
+      "f1": 0.875,
+      "classification_accuracy": 0.2,
+      "false_positive_rate": 0.5,
+      "insufficient_evidence_rate": 0.0,
+      "mean_detection_latency_s": 22.71,
+      "confusion_matrix": {
+        "Application or API failure": {
+          "Application or API failure": 3
+        },
+        "Cloud infrastructure failure": {
+          "Application or API failure": 3
+        },
+        "Multiple contributing causes": {
+          "Application or API failure": 3
+        },
+        "DNS failure": {
+          "Application or API failure": 3
+        },
+        "Network performance degradation": {
+          "None": 3
+        },
+        "Insufficient evidence": {
+          "Application or API failure": 3
+        },
+        "None": {
+          "None": 3
+        },
+        "Suspected routing anomaly": {
+          "Application or API failure": 6
+        },
+        "TLS failure": {
+          "Application or API failure": 3
+        }
+      }
+    },
+    "bgp": {
+      "tp": 9,
+      "fp": 0,
+      "tn": 6,
+      "fn": 15,
+      "precision": 1.0,
+      "recall": 0.375,
+      "f1": 0.5455,
+      "classification_accuracy": 0.3,
+      "false_positive_rate": 0.0,
+      "insufficient_evidence_rate": 0.0,
+      "mean_detection_latency_s": 20.33,
+      "confusion_matrix": {
+        "Application or API failure": {
+          "None": 3
+        },
+        "Cloud infrastructure failure": {
+          "None": 3
+        },
+        "Multiple contributing causes": {
+          "Suspected routing anomaly": 3
+        },
+        "DNS failure": {
+          "None": 3
+        },
+        "Network performance degradation": {
+          "None": 3
+        },
+        "Insufficient evidence": {
+          "None": 3
+        },
+        "None": {
+          "None": 3
+        },
+        "Suspected routing anomaly": {
+          "Suspected routing anomaly": 6
+        },
+        "TLS failure": {
+          "None": 3
+        }
+      }
+    },
+    "nettrace": {
+      "tp": 24,
+      "fp": 0,
+      "tn": 6,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "classification_accuracy": 1.0,
+      "false_positive_rate": 0.0,
+      "insufficient_evidence_rate": 0.1,
+      "mean_detection_latency_s": 24.0,
+      "confusion_matrix": {
+        "Application or API failure": {
+          "Application or API failure": 3
+        },
+        "Cloud infrastructure failure": {
+          "Cloud infrastructure failure": 3
+        },
+        "Multiple contributing causes": {
+          "Multiple contributing causes": 3
+        },
+        "DNS failure": {
+          "DNS failure": 3
+        },
+        "Network performance degradation": {
+          "Network performance degradation": 3
+        },
+        "Insufficient evidence": {
+          "Insufficient evidence": 3
+        },
+        "None": {
+          "None": 3
+        },
+        "Suspected routing anomaly": {
+          "Suspected routing anomaly": 6
+        },
+        "TLS failure": {
+          "TLS failure": 3
+        }
+      }
+    }
+  },
+  "outcomes": [
+    {
+      "scenario": "api",
+      "trial": 0,
+      "expected": "Application or API failure",
+      "uptime": "Application or API failure",
+      "bgp": null,
+      "nettrace": "Application or API failure",
+      "uptime_delay": 14.0,
+      "nettrace_delay": 15.0
+    },
+    {
+      "scenario": "api",
+      "trial": 1,
+      "expected": "Application or API failure",
+      "uptime": "Application or API failure",
+      "bgp": null,
+      "nettrace": "Application or API failure",
+      "uptime_delay": 21.0,
+      "nettrace_delay": 23.0
+    },
+    {
+      "scenario": "api",
+      "trial": 2,
+      "expected": "Application or API failure",
+      "uptime": "Application or API failure",
+      "bgp": null,
+      "nettrace": "Application or API failure",
+      "uptime_delay": 28.0,
+      "nettrace_delay": 31.0
+    },
+    {
+      "scenario": "cloud",
+      "trial": 0,
+      "expected": "Cloud infrastructure failure",
+      "uptime": "Application or API failure",
+      "bgp": null,
+      "nettrace": "Cloud infrastructure failure",
+      "uptime_delay": 14.0,
+      "nettrace_delay": 15.0
+    },
+    {
+      "scenario": "cloud",
+      "trial": 1,
+      "expected": "Cloud infrastructure failure",
+      "uptime": "Application or API failure",
+      "bgp": null,
+      "nettrace": "Cloud infrastructure failure",
+      "uptime_delay": 22.0,
+      "nettrace_delay": 24.0
+    },
+    {
+      "scenario": "cloud",
+      "trial": 2,
+      "expected": "Cloud infrastructure failure",
+      "uptime": "Application or API failure",
+      "bgp": null,
+      "nettrace": "Cloud infrastructure failure",
+      "uptime_delay": 30.0,
+      "nettrace_delay": 33.0
+    },
+    {
+      "scenario": "concurrent",
+      "trial": 0,
+      "expected": "Multiple contributing causes",
+      "uptime": "Application or API failure",
+      "bgp": "Suspected routing anomaly",
+      "nettrace": "Multiple contributing causes",
+      "bgp_delay": 12.0,
+      "uptime_delay": 14.0,
+      "nettrace_delay": 14.0
+    },
+    {
+      "scenario": "concurrent",
+      "trial": 1,
+      "expected": "Multiple contributing causes",
+      "uptime": "Application or API failure",
+      "bgp": "Suspected routing anomaly",
+      "nettrace": "Multiple contributing causes",
+      "bgp_delay": 19.0,
+      "uptime_delay": 23.0,
+      "nettrace_delay": 23.0
+    },
+    {
+      "scenario": "concurrent",
+      "trial": 2,
+      "expected": "Multiple contributing causes",
+      "uptime": "Application or API failure",
+      "bgp": "Suspected routing anomaly",
+      "nettrace": "Multiple contributing causes",
+      "bgp_delay": 26.0,
+      "uptime_delay": 32.0,
+      "nettrace_delay": 32.0
+    },
+    {
+      "scenario": "dns",
+      "trial": 0,
+      "expected": "DNS failure",
+      "uptime": "Application or API failure",
+      "bgp": null,
+      "nettrace": "DNS failure",
+      "uptime_delay": 17.0,
+      "nettrace_delay": 18.0
+    },
+    {
+      "scenario": "dns",
+      "trial": 1,
+      "expected": "DNS failure",
+      "uptime": "Application or API failure",
+      "bgp": null,
+      "nettrace": "DNS failure",
+      "uptime_delay": 24.0,
+      "nettrace_delay": 26.0
+    },
+    {
+      "scenario": "dns",
+      "trial": 2,
+      "expected": "DNS failure",
+      "uptime": "Application or API failure",
+      "bgp": null,
+      "nettrace": "DNS failure",
+      "uptime_delay": 31.0,
+      "nettrace_delay": 34.0
+    },
+    {
+      "scenario": "latency",
+      "trial": 0,
+      "expected": "Network performance degradation",
+      "uptime": null,
+      "bgp": null,
+      "nettrace": "Network performance degradation",
+      "nettrace_delay": 15.0
+    },
+    {
+      "scenario": "latency",
+      "trial": 1,
+      "expected": "Network performance degradation",
+      "uptime": null,
+      "bgp": null,
+      "nettrace": "Network performance degradation",
+      "nettrace_delay": 23.0
+    },
+    {
+      "scenario": "latency",
+      "trial": 2,
+      "expected": "Network performance degradation",
+      "uptime": null,
+      "bgp": null,
+      "nettrace": "Network performance degradation",
+      "nettrace_delay": 31.0
+    },
+    {
+      "scenario": "missing",
+      "trial": 0,
+      "expected": "Insufficient evidence",
+      "uptime": "Application or API failure",
+      "bgp": null,
+      "nettrace": "Insufficient evidence",
+      "uptime_delay": 0.0
+    },
+    {
+      "scenario": "missing",
+      "trial": 1,
+      "expected": "Insufficient evidence",
+      "uptime": "Application or API failure",
+      "bgp": null,
+      "nettrace": "Insufficient evidence",
+      "uptime_delay": 0.0
+    },
+    {
+      "scenario": "missing",
+      "trial": 2,
+      "expected": "Insufficient evidence",
+      "uptime": "Application or API failure",
+      "bgp": null,
+      "nettrace": "Insufficient evidence",
+      "uptime_delay": 0.0
+    },
+    {
+      "scenario": "normal",
+      "trial": 0,
+      "expected": null,
+      "uptime": null,
+      "bgp": null,
+      "nettrace": null
+    },
+    {
+      "scenario": "normal",
+      "trial": 1,
+      "expected": null,
+      "uptime": null,
+      "bgp": null,
+      "nettrace": null
+    },
+    {
+      "scenario": "normal",
+      "trial": 2,
+      "expected": null,
+      "uptime": null,
+      "bgp": null,
+      "nettrace": null
+    },
+    {
+      "scenario": "origin",
+      "trial": 0,
+      "expected": "Suspected routing anomaly",
+      "uptime": "Application or API failure",
+      "bgp": "Suspected routing anomaly",
+      "nettrace": "Suspected routing anomaly",
+      "bgp_delay": 12.0,
+      "uptime_delay": 14.0,
+      "nettrace_delay": 14.0
+    },
+    {
+      "scenario": "origin",
+      "trial": 1,
+      "expected": "Suspected routing anomaly",
+      "uptime": "Application or API failure",
+      "bgp": "Suspected routing anomaly",
+      "nettrace": "Suspected routing anomaly",
+      "bgp_delay": 19.0,
+      "uptime_delay": 23.0,
+      "nettrace_delay": 23.0
+    },
+    {
+      "scenario": "origin",
+      "trial": 2,
+      "expected": "Suspected routing anomaly",
+      "uptime": "Application or API failure",
+      "bgp": "Suspected routing anomaly",
+      "nettrace": "Suspected routing anomaly",
+      "bgp_delay": 26.0,
+      "uptime_delay": 32.0,
+      "nettrace_delay": 32.0
+    },
+    {
+      "scenario": "tls",
+      "trial": 0,
+      "expected": "TLS failure",
+      "uptime": "Application or API failure",
+      "bgp": null,
+      "nettrace": "TLS failure",
+      "uptime_delay": 14.0,
+      "nettrace_delay": 15.0
+    },
+    {
+      "scenario": "tls",
+      "trial": 1,
+      "expected": "TLS failure",
+      "uptime": "Application or API failure",
+      "bgp": null,
+      "nettrace": "TLS failure",
+      "uptime_delay": 21.0,
+      "nettrace_delay": 23.0
+    },
+    {
+      "scenario": "tls",
+      "trial": 2,
+      "expected": "TLS failure",
+      "uptime": "Application or API failure",
+      "bgp": null,
+      "nettrace": "TLS failure",
+      "uptime_delay": 28.0,
+      "nettrace_delay": 31.0
+    },
+    {
+      "scenario": "withdrawal",
+      "trial": 0,
+      "expected": "Suspected routing anomaly",
+      "uptime": "Application or API failure",
+      "bgp": "Suspected routing anomaly",
+      "nettrace": "Suspected routing anomaly",
+      "bgp_delay": 14.0,
+      "uptime_delay": 15.0,
+      "nettrace_delay": 16.0
+    },
+    {
+      "scenario": "withdrawal",
+      "trial": 1,
+      "expected": "Suspected routing anomaly",
+      "uptime": "Application or API failure",
+      "bgp": "Suspected routing anomaly",
+      "nettrace": "Suspected routing anomaly",
+      "bgp_delay": 23.0,
+      "uptime_delay": 25.0,
+      "nettrace_delay": 27.0
+    },
+    {
+      "scenario": "withdrawal",
+      "trial": 2,
+      "expected": "Suspected routing anomaly",
+      "uptime": "Application or API failure",
+      "bgp": "Suspected routing anomaly",
+      "nettrace": "Suspected routing anomaly",
+      "bgp_delay": 32.0,
+      "uptime_delay": 35.0,
+      "nettrace_delay": 38.0
+    }
+  ]
+}
