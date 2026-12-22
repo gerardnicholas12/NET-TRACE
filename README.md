@@ -14,6 +14,20 @@ NET-TRACE is a security engineering portfolio prototype for investigating partia
 
 For a guided tour of the components and tools, see the [technical documentation](docs/README.md).
 
+## Dashboard walkthrough
+
+**Live monitoring.** The command center shows BGP activity, RPKI origin validation and endpoint probes together. Both endpoints returned HTTP 200 in this capture, but the validator took over 11 seconds to respond and was marked degraded.
+
+![NET-TRACE live command center showing BGP updates, RPKI results, and health and latency for two RIPE services](docs/screenshots/command-center.png)
+
+**Detecting a local outage.** In a controlled loopback test, two consecutive HTTP 503 responses triggered an **Application or API failure** incident. DNS remained healthy. The newest incident row shows the open investigation with a confidence score of 80/100.
+
+![Network Laboratory showing two HTTP 503 probes and the corresponding open application incident](docs/screenshots/lab-outage.png)
+
+**Confirming recovery.** After the loopback service resumed returning HTTP 200, NET-TRACE automatically resolved the same incident. The probe history preserves the transition from failure to recovery. To reproduce the test, follow the [local lab guide](docs/live_monitoring.md).
+
+![Network Laboratory showing a healthy loopback service, successful HTTP 200 probes, and the resolved incident](docs/screenshots/lab-recovery.png)
+
 ## Architecture
 
 ```mermaid
